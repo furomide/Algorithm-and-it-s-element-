@@ -1,0 +1,45 @@
+
+ALGORITHM sentence analysis
+/*Read a sentence char by char ending with '.'
+    *find 1)Lenght 2)word count 3)vowel count
+    Assumption:words seperated by single space 
+    *Exampple Input:Your excuses wont build the software you dream about.*/
+VAR
+    DECLARE lenght=0  //counts all chars including '.'
+    DECLARE word_count=0 //total words in sentence
+    DECLARE vowel_count=0 //total vowels a,e,i,o,u
+    DECLARE ch:CHARACTER //current character
+BEGIN
+    //PROCESSING LOOP 
+
+    REPEAT
+        READ ch //read one character from input
+        lenght = lenght+1 increment total lenght 
+        //2.1 check for vowel
+        IF ch IN ['a','e','i','o','u','A','E','I','O','U']
+        THEN 
+        vowel_count = vowel_count + 1 END IF
+        //2.2 check for space:means one word just ended
+        IF ch = '.' THEN 
+        word_count=word_count + 1
+        END IF
+
+    UNTIL (ch = '.')
+
+        //3 OUTPUT
+        DISPLAY "Lenght of sentence:",
+        lenght
+        DISPLAY "Number of words:",
+        word_count
+        DISPLAY "Number of vowels:"
+        vowel_count
+END
+/*TRACE TABLE for:Your excuses wont build the software you dream about.
+*lenght = 53
+*word_count= 8 spaces + 1 final '.'= 9
+*vowel_count=o+u+e+u+e+o+u+i+e+o+a+e+o+u+e+a+a+o+u=19
+*
+Expected Output
+*Lenght of sentence:53
+*Number of words:9
+*Number of vowels:19*/
